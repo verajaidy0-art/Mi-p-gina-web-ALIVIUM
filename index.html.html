@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --turquesa:#1f9e96;--turquesa-claro:#5ec9c1;
+    --lila:#9b7bb8;--lila-claro:#c9b3dd;
+    --dorado:#c9a227;--dorado-claro:#e8d293;
+    --bg:#fdfbf6;--text:#2c2c2c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);scroll-behavior:smooth;overflow-x:hidden;}
+  a{text-decoration:none;color:inherit;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(253,251,246,0.97);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:12px 5%;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
+  .nav-logo{display:flex;align-items:center;gap:10px;}
+  .nav-logo img{height:44px;object-fit:contain;}
+  .nav-logo span{font-weight:800;font-size:1.3rem;color:var(--turquesa);letter-spacing:1px;}
+  nav ul{display:flex;gap:22px;list-style:none;}
+  nav ul li a{font-weight:600;font-size:.88rem;color:var(--text);transition:.3s;}
+  nav ul li a:hover{color:var(--turquesa);}
+  .nav-cta{background:var(--turquesa);color:#fff;padding:9px 20px;border-radius:30px;font-weight:600;font-size:.88rem;transition:.3s;}
+  .nav-cta:hover{background:var(--dorado);}
+  @media(max-width:900px){nav ul{display:none;}}
+
+  header.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 6% 100px;position:relative;overflow:hidden;background:#0b1f1e;}
+  header.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,rgba(31,158,150,.55),transparent 45%),radial-gradient(circle at 85% 15%,rgba(155,123,184,.5),transparent 45%),radial-gradient(circle at 50% 90%,rgba(201,162,39,.4),transparent 50%);animation:mesh 14s ease-in-out infinite alternate;z-index:0;}
+  @keyframes mesh{0%{filter:hue-rotate(0deg) brightness(1);}100%{filter:hue-rotate(20deg) brightness(1.1);}}
+  .particles{position:absolute;inset:0;z-index:0;pointer-events:none;}
+  .particle{position:absolute;border-radius:50%;background:rgba(255,255,255,.12);animation:fl 8s ease-in-out infinite;}
+  @keyframes fl{0%,100%{transform:translateY(0);}50%{transform:translateY(-28px);}}
+  .hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;}
+  .hero-logo{height:130px;margin-bottom:22px;filter:drop-shadow(0 0 28px rgba(94,201,193,.5));animation:up 1.2s ease;}
+  .verse{font-style:italic;color:var(--dorado-claro);font-size:1rem;margin-bottom:4px;}
+  .verse-ref{color:rgba(255,255,255,.45);font-size:.8rem;margin-bottom:28px;}
+  .hero h1{font-size:5rem;font-weight:900;letter-spacing:4px;color:#fff;text-shadow:0 0 40px rgba(94,201,193,.5);margin-bottom:8px;animation:up 1s ease;}
+  .hero h2{font-size:1.15rem;font-weight:400;color:rgba(255,255,255,.8);margin-bottom:8px;letter-spacing:1px;}
+  .hero .tagline{font-size:1.1rem;color:var(--dorado-claro);font-weight:600;margin-bottom:38px;}
+  @keyframes up{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+  .btn-p{background:var(--turquesa);color:#fff;padding:15px 32px;border-radius:40px;font-weight:700;box-shadow:0 8px 28px rgba(31,158,150,.5);transition:.3s;}
+  .btn-p:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(31,158,150,.6);}
+  .btn-s{border:2px solid #fff;color:#fff;padding:13px 30px;border-radius:40px;font-weight:700;transition:.3s;}
+  .btn-s:hover{background:#fff;color:var(--turquesa);}
+  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.4);font-size:1.4rem;animation:bounce 2s infinite;z-index:2;}
+  @keyframes bounce{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,10px);}}
+
+  .facade-section{padding:0;}
+  .facade-wrap{height:400px;margin:0 5%;border-radius:24px;overflow:hidden;position:relative;top:-60px;box-shadow:0 20px 50px rgba(0,0,0,.2);}
+  .facade-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+  .facade-cap{position:absolute;bottom:0;left:0;right:0;padding:26px 32px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);color:#fff;}
+  .facade-cap h4{font-size:1.25rem;font-weight:700;margin-bottom:4px;}
+  .facade-cap p{font-size:.88rem;opacity:.88;}
+
+  section{padding:60px 5% 80px;max-width:1200px;margin:0 auto;}
+  .stag{text-align:center;color:var(--dorado);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.76rem;margin-bottom:8px;}
+  .stitle{text-align:center;font-size:2.2rem;font-weight:800;margin-bottom:46px;color:var(--turquesa);}
+
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  .about-card{background:#fff;border-radius:20px;padding:34px;box-shadow:0 8px 26px rgba(0,0,0,.06);border-top:5px solid var(--turquesa);transition:.3s;}
+  .about-card.lila{border-top-color:var(--lila);}
+  .about-card:hover{transform:translateY(-6px);box-shadow:0 16px 38px rgba(0,0,0,.1);}
+  .about-card h3{color:var(--turquesa);margin-bottom:12px;font-size:1.15rem;font-weight:700;}
+  .about-card.lila h3{color:var(--lila);}
+  .about-card p{line-height:1.75;color:#555;font-size:.93rem;}
+
+  .why-name{margin-top:50px;background:#fff;border-radius:22px;padding:44px;box-shadow:0 8px 26px rgba(0,0,0,.06);display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:center;}
+  .why-logo img{width:100%;object-fit:contain;}
+  .why-text h3{color:var(--dorado);font-size:1.4rem;margin-bottom:12px;font-weight:700;}
+  .why-text p{line-height:1.8;color:#444;font-size:.93rem;}
+  @media(max-width:700px){.why-name{grid-template-columns:1fr;}.why-logo{width:130px;margin:0 auto;}.about-grid{grid-template-columns:1fr;}}
+
+  .values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;}
+  .value-card{background:#fff;border-radius:16px;padding:26px 20px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.05);transition:.3s;}
+  .value-card:hover{transform:translateY(-7px);box-shadow:0 14px 30px rgba(0,0,0,.1);}
+  .vi{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .vi svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .value-card h4{color:var(--text);margin-bottom:6px;font-size:.97rem;font-weight:700;}
+  .value-card p{font-size:.81rem;color:#777;line-height:1.5;}
+
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:24px;}
+  .team-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.07);transition:.35s;}
+  .team-card:hover{transform:translateY(-10px);box-shadow:0 20px 44px rgba(0,0,0,.12);}
+  .team-photo{height:256px;overflow:hidden;background:#f0eeea;display:flex;align-items:center;justify-content:center;}
+  .team-photo img{width:100%;height:100%;object-fit:contain;object-position:center top;display:block;transition:.4s;}
+  .team-card:hover .team-photo img{transform:scale(1.04);}
+  .team-info{padding:20px;}
+  .team-info h4{color:var(--turquesa);font-size:1rem;margin-bottom:4px;font-weight:700;}
+  .team-info .role{color:var(--lila);font-weight:600;font-size:.8rem;margin-bottom:8px;}
+  .team-info p{font-size:.81rem;color:#666;line-height:1.5;}
+
+  .spaces-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px;}
+  .space-card{border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.09);position:relative;transition:.35s;}
+  .space-card:hover{transform:translateY(-8px);box-shadow:0 22px 48px rgba(0,0,0,.15);}
+  .space-card img{width:100%;height:230px;object-fit:cover;display:block;transition:.4s;}
+  .space-card:hover img{transform:scale(1.06);}
+  .soverlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(to top,rgba(0,0,0,.78),transparent);color:#fff;}
+  .soverlay h4{font-size:1.05rem;margin-bottom:3px;font-weight:700;}
+  .soverlay p{font-size:.79rem;opacity:.9;line-height:1.4;}
+  .stag-badge{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:20px;font-size:.71rem;font-weight:700;}
+  .bt{background:rgba(31,158,150,.9);color:#fff;}
+  .bl{background:rgba(155,123,184,.9);color:#fff;}
+  .bg{background:rgba(201,162,39,.9);color:#fff;}
+
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;}
+  .service-card{background:#fff;border-radius:16px;padding:28px;border-left:5px solid var(--turquesa);box-shadow:0 8px 20px rgba(0,0,0,.05);transition:.3s;}
+  .service-card:nth-child(2n){border-left-color:var(--lila);}
+  .service-card:nth-child(3n){border-left-color:var(--dorado);}
+  .service-card:hover{transform:translateX(6px);}
+  .snum{font-size:1.9rem;font-weight:900;opacity:.15;line-height:1;margin-bottom:4px;color:var(--turquesa);}
+  .service-card:nth-child(2n) .snum{color:var(--lila);}
+  .service-card:nth-child(3n) .snum{color:var(--dorado);}
+  .service-card h4{font-size:1.05rem;font-weight:700;margin-bottom:8px;color:var(--turquesa);}
+  .service-card:nth-child(2n) h4{color:var(--lila);}
+  .service-card:nth-child(3n) h4{color:var(--dorado);}
+  .service-card p{color:#666;font-size:.86rem;line-height:1.6;}
+
+  .contact-wrap{background:linear-gradient(135deg,var(--turquesa),var(--lila));border-radius:26px;padding:54px;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .contact-wrap h3{font-size:1.6rem;margin-bottom:14px;font-weight:700;}
+  .contact-wrap > div > p{opacity:.9;line-height:1.7;margin-bottom:26px;font-size:.92rem;}
+  .citems a,.citems div{display:flex;align-items:center;gap:13px;margin-bottom:14px;font-weight:600;font-size:.9rem;}
+  .ci{width:38px;height:38px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .ci svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .citems a{transition:.3s;}
+  .citems a:hover{opacity:.78;transform:translateX(4px);}
+  .cform{background:#fff;border-radius:18px;padding:30px;color:var(--text);}
+  .cform h3{color:var(--turquesa);margin-bottom:18px;font-size:1.1rem;}
+  .cform input,.cform textarea{width:100%;padding:12px 15px;border:1.5px solid #eee;border-radius:10px;margin-bottom:12px;font-family:inherit;font-size:.88rem;transition:.3s;}
+  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--turquesa);}
+  .cform button{width:100%;background:var(--turquesa);color:#fff;border:none;padding:14px;border-radius:10px;font-weight:700;cursor:pointer;transition:.3s;font-size:.92rem;}
+  .cform button:hover{background:var(--dorado);}
+  @media(max-width:750px){.contact-wrap{grid-template-columns:1fr;padding:30px;}}
+
+  footer{background:#111b2e;color:#999;text-align:center;padding:36px 5%;font-size:.82rem;}
+  footer .fv{color:var(--dorado-claro);font-style:italic;margin-bottom:8px;font-size:.9rem;}
+
+  .wa-float{position:fixed;bottom:26px;right:26px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.22);z-index:200;transition:.3s;}
+  .wa-float:hover{transform:scale(1.1);}
+  .wa-float svg{width:26px;height:26px;fill:#fff;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <img src="https://images.weserv.nl/?url=i.ibb.co/WNvsKWvc/image.png" alt="Logo ALIVIUM">
+    <span>ALIVIUM</span>
+  </div>
+  <ul>
+    <li><a href="#about">Quiénes somos</a></li>
+    <li><a href="#valores">Valores</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#espacios">Espacios</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Agendar cita</a>
+</nav>
+
+<header class="hero">
+  <div class="particles" id="pts"></div>
+  <div class="hero-content">
+    <img class="hero-logo" src="https://images.weserv.nl/?url=i.ibb.co/WNvsKWvc/image.png" alt="ALIVIUM">
+    <p class="verse">"Sanad a los enfermos... de gracia recibisteis, dad de gracia."</p>
+    <p class="verse-ref">— Mateo 10:8</p>
+    <h1>ALIVIUM</h1>
+    <h2>Salud &amp; Psicología Integral S.A.C.</h2>
+    <p class="tagline">Donde cada vida encuentra alivio, propósito y esperanza</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/51929958158" target="_blank" class="btn-p">Agendar por WhatsApp</a>
+      <a href="#servicios" class="btn-s">Ver servicios</a>
+    </div>
+  </div>
+  <div class="scroll-hint">&#8964;</div>
+</header>
+
+<div class="facade-section">
+  <div class="facade-wrap">
+    <img src="https://images.weserv.nl/?url=i.ibb.co/9kndQfms/FACHADA.png" alt="Fachada ALIVIUM">
+    <div class="facade-cap">
+      <h4>ALIVIUM Salud &amp; Psicología Integral</h4>
+      <p>Av. Ejército 415, Cayma — Arequipa, 04001</p>
+    </div>
+  </div>
+</div>
+
+<section id="about" style="margin-top:-30px;">
+  <p class="stag">Nosotros</p>
+  <h2 class="stitle">Quiénes somos</h2>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Misión</h3>
+      <p>Brindar servicios integrales de salud mental y bienestar psicológico a personas de todas las edades, desde la infancia hasta la adultez mayor, con un enfoque humanista, empático e interdisciplinario. Unimos ciencia, compasión y vocación de servicio para acompañar a cada persona en su proceso de sanación.</p>
+    </div>
+    <div class="about-card lila">
+      <h3>Visión</h3>
+      <p>Para el año 2031, ser la clínica de psicología y salud mental de referencia en la región Arequipa, reconocida a nivel nacional por su excelencia clínica, su calidez humana y su impacto social positivo. Aspiramos a expandir nuestros servicios a comunidades vulnerables y contribuir a la destigmatización de la salud mental en el Perú.</p>
+    </div>
+  </div>
+  <div class="why-name">
+    <div class="why-logo"><img src="https://images.weserv.nl/?url=i.ibb.co/WNvsKWvc/image.png" alt="Logo ALIVIUM"></div>
+    <div class="why-text">
+      <h3>¿Por qué ALIVIUM?</h3>
+      <p>El nombre nace de la raíz latina "alivium", que evoca alivio, liberación y bienestar. Es una palabra universal, moderna y cálida — accesible para niños, jóvenes, adultos y adultos mayores. Transmite la promesa que nos define: aliviar el dolor emocional y mental, y devolver la esperanza a cada persona que nos visita. Como un abrazo al alma.</p>
+    </div>
+  </div>
+</section>
+
+<section id="valores">
+  <p class="stag">Lo que nos guía</p>
+  <h2 class="stitle">Valores Corporativos</h2>
+  <div class="values-grid">
+    <div class="value-card"><div class="vi" style="background:var(--turquesa)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Humanidad</h4><p>Respeto profundo por la dignidad de cada ser humano.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--lila)"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><h4>Empatía</h4><p>Comprendemos sin juicios ni prejuicios.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--dorado)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></div><h4>Solidaridad</h4><p>Redes de apoyo entre profesionales, familias y comunidad.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--turquesa)"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><h4>Altruismo</h4><p>Priorizamos el bien del paciente y de la sociedad.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--lila)"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></div><h4>Trabajo en equipo</h4><p>La interdisciplinariedad nos hace más fuertes.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--dorado)"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h4>Excelencia Clínica</h4><p>Evidencia científica y formación continua.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--turquesa)"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h4>Confidencialidad</h4><p>Privacidad absoluta en cada caso clínico.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--lila)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><h4>Inclusión</h4><p>Todas las edades, géneros y neurotipos, sin discriminación.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--dorado)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg></div><h4>Esperanza</h4><p>Toda persona tiene la capacidad de sanar.</p></div>
+    <div class="value-card"><div class="vi" style="background:var(--turquesa)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h4>Responsabilidad Social</h4><p>Talleres gratuitos y atención a poblaciones vulnerables.</p></div>
+  </div>
+</section>
+
+<section id="equipo">
+  <p class="stag">Nuestro equipo</p>
+  <h2 class="stitle">Fundadores</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-photo"><img src="https://images.weserv.nl/?url=i.ibb.co/dsxDwZKv/gerente-jose.jpg" alt="José David Puga Ayque"></div>
+      <div class="team-info"><h4>Psic. José David Puga Ayque</h4><div class="role">Director General · Psicología Clínica</div><p>Representa legalmente a ALIVIUM y dirige el plan estratégico, además de brindar atención clínica directa.</p></div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><img src="https://images.weserv.nl/?url=i.ibb.co/TDDk1VTH/jaidy.jpg" alt="Jaidy Vera Centurión"></div>
+      <div class="team-info"><h4>Psic. Jaidy Vera Centurión</h4><div class="role">Subdirectora General · Neuropsicología</div><p>Lidera evaluaciones neuropsicológicas y atención a TDA/H, TEA y deterioro cognitivo.</p></div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><img src="https://images.weserv.nl/?url=i.ibb.co/Wbvkh6h/magaly.jpg" alt="Magaly Jannet Becerra Rojas"></div>
+      <div class="team-info"><h4>Psic. Magaly Jannet Becerra Rojas</h4><div class="role">Especialista en Psicología Infantil</div><p>Atención a niños y niñas de 2 a 12 años, desarrollo infantil y escuela para padres.</p></div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><img src="https://images.weserv.nl/?url=i.ibb.co/rKwcGPtd/jhary.jpg" alt="Jhary Del Aguila Prado"></div>
+      <div class="team-info"><h4>Psic. Jhary Del Aguila Prado</h4><div class="role">Especialista en Psicología Forense</div><p>Pericias psicológicas para juzgados, fiscalías y atención a víctimas de violencia.</p></div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><img src="https://images.weserv.nl/?url=i.ibb.co/PswmXPzD/vidal.jpg" alt="Vidal Guzmán Murrieta Paredes"></div>
+      <div class="team-info"><h4>Psic. Vidal Guzmán Murrieta Paredes</h4><div class="role">Especialista en Psicología Educativa</div><p>Programas psicoeducativos, orientación vocacional y prevención del bullying.</p></div>
+    </div>
+    <div class="team-card">
+      <div class="team-photo"><img src="https://images.weserv.nl/?url=i.ibb.co/5xGwCJnm/tarjeta-maria.jpg" alt="María Inés Valencia Criollo"></div>
+      <div class="team-info"><h4>Psic. María Inés Valencia Criollo</h4><div class="role">Especialista en Psicología Organizacional</div><p>Consultoría en selección de personal, clima laboral y bienestar en empresas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="espacios">
+  <p class="stag">Conoce nuestras instalaciones</p>
+  <h2 class="stitle">Nuestros Espacios</h2>
+  <div class="spaces-grid">
+    <div class="space-card">
+      <img src="https://images.weserv.nl/?url=i.ibb.co/216g258K/clinica.jpg" alt="Área Clínica">
+      <div class="stag-badge bt">Psicología Clínica</div>
+      <div class="soverlay"><h4>Área Clínica</h4><p>Espacio cálido y confidencial para evaluación, diagnóstico e intervención terapéutica.</p></div>
+    </div>
+    <div class="space-card">
+      <img src="https://images.weserv.nl/?url=i.ibb.co/XrN03671/neuropsicologia.jpg" alt="Neuropsicología">
+      <div class="stag-badge bl">Neuropsicología</div>
+      <div class="soverlay"><h4>Área de Neuropsicología</h4><p>Equipada para evaluaciones especializadas en TDA/H, TEA y trastornos del aprendizaje.</p></div>
+    </div>
+    <div class="space-card">
+      <img src="https://images.weserv.nl/?url=i.ibb.co/DDTQFKSb/area-infantil.jpg" alt="Área Infantil">
+      <div class="stag-badge bg">Psicología Infantil</div>
+      <div class="soverlay"><h4>Área Infantil</h4><p>Ambiente acogedor diseñado especialmente para niños y niñas de 2 a 12 años.</p></div>
+    </div>
+    <div class="space-card">
+      <img src="https://images.weserv.nl/?url=i.ibb.co/bg7ZnM5r/forense.jpg" alt="Área Forense">
+      <div class="stag-badge bt">Psicología Forense</div>
+      <div class="soverlay"><h4>Área Forense</h4><p>Sala profesional para pericias psicológicas y evaluaciones legales.</p></div>
+    </div>
+    <div class="space-card">
+      <img src="https://images.weserv.nl/?url=i.ibb.co/B5KH8kXv/es-educativa.jpg" alt="Psicología Educativa">
+      <div class="stag-badge bl">Psicología Educativa</div>
+      <div class="soverlay"><h4>Área Educativa</h4><p>Espacio dinámico para talleres, orientación vocacional y programas psicoeducativos.</p></div>
+    </div>
+    <div class="space-card">
+      <img src="https://images.weserv.nl/?url=i.ibb.co/SDr6gPW0/espacio-de-organizacional.jpg" alt="Psicología Organizacional">
+      <div class="stag-badge bg">Psicología Organizacional</div>
+      <div class="soverlay"><h4>Área Organizacional</h4><p>Sala corporativa moderna para consultoría empresarial y bienestar laboral.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <p class="stag">Lo que ofrecemos</p>
+  <h2 class="stitle">Servicios</h2>
+  <div class="services-grid">
+    <div class="service-card"><div class="snum">01</div><h4>Psicología Clínica</h4><p>Evaluación, diagnóstico e intervención terapéutica para adultos y adultos mayores.</p></div>
+    <div class="service-card"><div class="snum">02</div><h4>Neuropsicología</h4><p>Evaluaciones especializadas en TDA/H, TEA, traumatismos y trastornos del aprendizaje.</p></div>
+    <div class="service-card"><div class="snum">03</div><h4>Psicología Infantil</h4><p>Atención de 2 a 12 años, estimulación temprana y manejo de conducta.</p></div>
+    <div class="service-card"><div class="snum">04</div><h4>Psicología Forense</h4><p>Pericias psicológicas para juzgados, fiscalías y casos de violencia.</p></div>
+    <div class="service-card"><div class="snum">05</div><h4>Psicología Educativa</h4><p>Intervención en colegios, institutos y universidades de Arequipa.</p></div>
+    <div class="service-card"><div class="snum">06</div><h4>Psicología Organizacional</h4><p>Bienestar laboral, selección de personal y prevención del burnout.</p></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <p class="stag">Hablemos</p>
+  <h2 class="stitle">Contacto</h2>
+  <div class="contact-wrap">
+    <div>
+      <h3>Conversemos sobre tu bienestar</h3>
+      <p>Estamos en Arequipa, listos para acompañarte en tu proceso de sanación. Escríbenos por el canal que prefieras.</p>
+      <div class="citems">
+        <a href="https://wa.me/51929958158" target="_blank"><span class="ci"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>WhatsApp: +51 929 958 158</a>
+        <a href="tel:+51929958158"><span class="ci"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>Teléfono: 929 958 158</a>
+        <a href="mailto:contacto@alivium.pe"><span class="ci"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>contacto@alivium.pe</a>
+        <a href="https://instagram.com/alivium.arequipa" target="_blank"><span class="ci"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>@alivium.arequipa</a>
+        <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>Av. Ejército 415, Cayma — Arequipa, 04001</div>
+      </div>
+    </div>
+    <div class="cform">
+      <h3>Déjanos tu mensaje</h3>
+      <input type="text" placeholder="Nombre completo">
+      <input type="text" placeholder="Teléfono">
+      <textarea rows="4" placeholder="¿En qué podemos ayudarte?"></textarea>
+      <button onclick="window.open('https://wa.me/51929958158','_blank')">Enviar por WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="fv">"Sanad a los enfermos... de gracia recibisteis, dad de gracia." — Mateo 10:8</p>
+  <p>ALIVIUM Salud &amp; Psicología Integral S.A.C. · RUC 20929958158 · Arequipa, Perú © 2026</p>
+</footer>
+
+<a href="https://wa.me/51929958158" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+</a>
+
+<script>
+  const c=document.getElementById('pts');
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div');p.className='particle';
+    const s=4+Math.random()*8;
+    p.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*5}s;animation-duration:${6+Math.random()*6}s;`;
+    c.appendChild(p);
+  }
+</script>
+</body>
+</html>
